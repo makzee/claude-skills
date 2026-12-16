@@ -1,0 +1,4 @@
+a.py:7: [1m[31merror:[m Incompatible return value type (got [m[1m"str"[m, expected [m[1m"int"[m)  [m[33m[return-value][m
+a.py:9: [1m[31merror:[m Incompatible types in assignment (expression has type [m[1m"str"[m, variable has type [m[1m"int"[m)  [m[33m[assignment][m
+[1m[31mFound 2 errors in 1 file (checked 1 source file)[m
+exit=1

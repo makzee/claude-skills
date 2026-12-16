@@ -1,0 +1,10 @@
+claude-skills
+Copyright (c) 2026 makzee. Licensed under the MIT License (see LICENSE).
+
+This project includes material adapted from OpenAI Codex
+(https://github.com/openai/codex), licensed under the Apache License,
+Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0):
+
+- plugins/makzee/skills/final-review/references/review-criteria.md is adapted
+  from codex-rs/prompts/templates/review/rubric.md. Changes: reworded, and
+  added meta-review dispositions, a reachability rule and a ship verdict.

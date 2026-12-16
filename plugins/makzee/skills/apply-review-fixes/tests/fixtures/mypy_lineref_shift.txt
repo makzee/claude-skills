@@ -1,0 +1,3 @@
+a.py:10: [1m[31merror:[m Name [m[1m"f"[m already defined on line 6  [m[33m[no-redef][m
+[1m[31mFound 1 error in 1 file (checked 1 source file)[m
+exit=1

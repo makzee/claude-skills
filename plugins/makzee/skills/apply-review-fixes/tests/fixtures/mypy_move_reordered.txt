@@ -1,0 +1,3 @@
+order.py:10: [1m[31merror:[m Incompatible return value type (got [m[1m"int"[m, expected [m[1m"str"[m)  [m[33m[return-value][m
+[1m[31mFound 1 error in 1 file (checked 1 source file)[m
+exit=1

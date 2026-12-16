@@ -1,0 +1,20 @@
+    Checking foo v0.1.0 (/home/dev/foo)
+error[E0308]: mismatched types
+ --> src/main.rs:1:17
+  |
+1 | fn g() -> i32 { true }
+  |           ---   ^^^^ expected `i32`, found `bool`
+  |           |
+  |           expected `i32` because of return type
+
+error[E0308]: mismatched types
+ --> src/main.rs:5:18
+  |
+5 |     let y: i32 = "a";
+  |            ---   ^^^ expected `i32`, found `&str`
+  |            |
+  |            expected due to this
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `foo` (bin "foo") due to 2 previous errors
+exit=101

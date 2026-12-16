@@ -1,0 +1,2 @@
+[1m[32mSuccess: no issues found in 1 source file[m
+exit=0

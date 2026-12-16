@@ -1,0 +1,20 @@
+[1m[91mF401[0m [[1m[96m*[0m][1m `abc` imported but unused[0m
+ [1m[94m--> [0mimports.py:3:8
+  [1m[94m|[0m
+[1m[94m1[0m [1m[94m|[0m import sys
+[1m[94m2[0m [1m[94m|[0m import json
+[1m[94m3[0m [1m[94m|[0m import abc
+  [1m[94m|[0m        [1m[91m^^^[0m
+[1m[94m4[0m [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m print(sys.argv, json.dumps(1))
+  [1m[94m|[0m
+[1m[96mhelp[0m[1m: Remove unused import: `abc`[0m
+[1m[94m [0m [1m[94m|[0m
+[1m[94m2[0m [1m[94m|[0m import json
+[1m[94m [0m [1m[31m-[0m [31mimport abc
+[0m[1m[94m3[0m [1m[94m|[0m
+[1m[94m [0m [1m[94m|[0m
+
+Found 1 error.
+[[36m*[0m] 1 fixable with the `--fix` option.
+exit=1

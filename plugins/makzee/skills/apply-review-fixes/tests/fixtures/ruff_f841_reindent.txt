@@ -1,0 +1,27 @@
+[1m[91mF841[0m[1m Local variable `x` is assigned to but never used[0m
+ [1m[94m--> [0ma.py:7:9
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m def f(a):
+[1m[94m6[0m [1m[94m|[0m     try:
+[1m[94m7[0m [1m[94m|[0m         x = compute(a)
+  [1m[94m|[0m         [1m[91m^[0m
+[1m[94m8[0m [1m[94m|[0m         y = compute(a + 1)
+[1m[94m9[0m [1m[94m|[0m     except OSError:
+  [1m[94m|[0m
+[1m[96mhelp[0m[1m: Remove assignment to unused variable `x`[0m
+
+[1m[91mF841[0m[1m Local variable `y` is assigned to but never used[0m
+  [1m[94m--> [0ma.py:8:9
+   [1m[94m|[0m
+[1m[94m 6[0m [1m[94m|[0m     try:
+[1m[94m 7[0m [1m[94m|[0m         x = compute(a)
+[1m[94m 8[0m [1m[94m|[0m         y = compute(a + 1)
+   [1m[94m|[0m         [1m[91m^[0m
+[1m[94m 9[0m [1m[94m|[0m     except OSError:
+[1m[94m10[0m [1m[94m|[0m         pass
+   [1m[94m|[0m
+[1m[96mhelp[0m[1m: Remove assignment to unused variable `y`[0m
+
+Found 2 errors.
+No fixes available (2 hidden fixes can be enabled with the `--unsafe-fixes` option).
+exit=1

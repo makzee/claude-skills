@@ -1,0 +1,15 @@
+{
+  "name": "makzee-skills",
+  "owner": {
+    "name": "makzee",
+    "url": "https://github.com/makzee"
+  },
+  "description": "Pull request review workflow skills for Claude Code: review, fix, re-check, final verdict, follow-up triage.",
+  "plugins": [
+    {
+      "name": "makzee",
+      "source": "./plugins/makzee",
+      "description": "Review a GitHub PR, apply fixes one finding at a time, re-check feedback, give a final ship verdict, triage follow-ups, and drive Copilot or ticket-to-PR loops."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "makzee",
+  "version": "0.1.0",
+  "description": "Review a GitHub PR, apply fixes one finding at a time, re-check feedback, give a final ship verdict, triage follow-ups, and drive Copilot or ticket-to-PR loops.",
+  "author": {
+    "name": "makzee",
+    "url": "https://github.com/makzee"
+  },
+  "homepage": "https://github.com/makzee/claude-skills",
+  "repository": "https://github.com/makzee/claude-skills",
+  "license": "MIT",
+  "keywords": ["code-review", "pull-request", "github", "copilot", "jira", "ci"]
+}

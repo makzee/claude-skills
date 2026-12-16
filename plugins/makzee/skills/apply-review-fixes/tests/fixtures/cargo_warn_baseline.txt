@@ -1,0 +1,18 @@
+    Checking foo v0.1.0 (/home/dev/foo)
+warning: unused variable: `x`
+ --> src/main.rs:2:9
+  |
+2 |     let x = 5;
+  |         ^ help: if this is intentional, prefix it with an underscore: `_x`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `z`
+ --> src/main.rs:3:9
+  |
+3 |     let z = 6;
+  |         ^ help: if this is intentional, prefix it with an underscore: `_z`
+
+warning: `foo` (bin "foo") generated 2 warnings (run `cargo fix --bin "foo" -p foo` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+exit=0

@@ -1,0 +1,9 @@
+Analyzing dart...
+
+  error - lib/a.dart:3:14 - A value of type 'int' can't be assigned to a variable of type 'String'. Try changing the type of the variable, or casting the right-hand type to 'String'. - invalid_assignment
+warning - lib/a.dart:2:7 - The value of the local variable 'unused' isn't used. Try removing the variable or using it. - unused_local_variable
+warning - lib/a.dart:3:10 - The value of the local variable 's' isn't used. Try removing the variable or using it. - unused_local_variable
+warning - lib/a.dart:6:7 - The value of the local variable 'alsoUnused' isn't used. Try removing the variable or using it. - unused_local_variable
+
+4 issues found.
+exit=3

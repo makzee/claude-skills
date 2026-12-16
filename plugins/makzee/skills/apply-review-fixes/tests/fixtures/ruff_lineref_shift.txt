@@ -1,0 +1,61 @@
+[1m[91mI001[0m [[1m[96m*[0m][1m Import block is un-sorted or un-formatted[0m
+ [1m[94m--> [0ma.py:2:1
+  [1m[94m|[0m
+[1m[94m1[0m [1m[94m|[0m   """Module."""
+[1m[94m2[0m [1m[94m|[0m [1m[91m/[0m import os
+[1m[94m3[0m [1m[94m|[0m [1m[91m|[0m import os
+  [1m[94m|[0m [1m[91m|_________^[0m
+[1m[96mhelp[0m[1m: Organize imports[0m
+[1m[94m [0m [1m[94m|[0m
+[1m[94m2[0m [1m[94m|[0m import os
+[1m[94m [0m [1m[31m-[0m [31mimport os
+[0m[1m[94m3[0m [1m[94m|[0m
+[1m[94m [0m [1m[94m|[0m
+
+[1m[91mF811[0m [[1m[96m*[0m][1m Redefinition of unused `os` from line 2[0m
+ [1m[94m--> [0ma.py:3:8
+  [1m[94m|[0m
+[1m[94m1[0m [1m[94m|[0m """Module."""
+[1m[94m2[0m [1m[94m|[0m import os
+  [1m[94m|[0m        [1m[94m--[0m [1m[94mprevious definition of `os` here[0m
+[1m[94m3[0m [1m[94m|[0m import os
+  [1m[94m|[0m        [1m[91m^^[0m [1m[91m`os` redefined here[0m
+[1m[96mhelp[0m[1m: Remove definition: `os`[0m
+[1m[94m [0m [1m[94m|[0m
+[1m[94m2[0m [1m[94m|[0m import os
+[1m[94m [0m [1m[31m-[0m [31mimport os
+[0m[1m[94m3[0m [1m[94m|[0m
+[1m[94m [0m [1m[94m|[0m
+
+[1m[91mF401[0m [[1m[96m*[0m][1m `os` imported but unused[0m
+ [1m[94m--> [0ma.py:3:8
+  [1m[94m|[0m
+[1m[94m1[0m [1m[94m|[0m """Module."""
+[1m[94m2[0m [1m[94m|[0m import os
+[1m[94m3[0m [1m[94m|[0m import os
+  [1m[94m|[0m        [1m[91m^^[0m
+[1m[96mhelp[0m[1m: Remove unused import: `os`[0m
+[1m[94m [0m [1m[94m|[0m
+[1m[94m2[0m [1m[94m|[0m import os
+[1m[94m [0m [1m[31m-[0m [31mimport os
+[0m[1m[94m3[0m [1m[94m|[0m
+[1m[94m [0m [1m[94m|[0m
+
+[1m[91mF811[0m[1m Redefinition of unused `f` from line 6[0m
+  [1m[94m--> [0ma.py:10:5
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m def f() -> int:
+   [1m[94m|[0m     [1m[91m^[0m [1m[91m`f` redefined here[0m
+[1m[94m11[0m [1m[94m|[0m     return 2
+   [1m[94m|[0m
+  [1m[94m::: [0ma.py:6:5
+   [1m[94m|[0m
+[1m[94m 6[0m [1m[94m|[0m def f() -> int:
+   [1m[94m|[0m     [1m[94m-[0m [1m[94mprevious definition of `f` here[0m
+[1m[94m 7[0m [1m[94m|[0m     return 1
+   [1m[94m|[0m
+[1m[96mhelp[0m[1m: Remove definition: `f`[0m
+
+Found 4 errors.
+[[36m*[0m] 3 fixable with the `--fix` option.
+exit=1

@@ -1,0 +1,9 @@
+[96msrc/a.ts[0m:[93m3[0m:[93m7[0m - [91merror[0m[90m TS2322: [0mType 'string' is not assignable to type 'number'.
+
+[7m3[0m const b: number = "y";
+[7m [0m [91m      ~[0m
+
+
+Found 1 error in src/a.ts[90m:3[0m
+
+exit=2
