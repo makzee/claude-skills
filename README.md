@@ -98,6 +98,11 @@ jobs:
 
 Swap the prompt for `/makzee:final-review <n>` or `/makzee:recheck-pr <n>` to run those instead. They follow the same rules.
 
+[`examples/claude-review.yml`](examples/claude-review.yml) is an opt-in variant. It runs only for the logins in the repository variable `CLAUDE_REVIEWERS` (for example `["octocat"]`), uses a subscription token (`CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token`, valid for one year), and works on GitHub Enterprise as well:
+
+- When a listed person opens a PR, it runs `/makzee:review`.
+- When a PR is assigned to a listed person, it runs `/makzee:review`. If someone else has already reviewed the PR, it runs `/makzee:final-review` instead.
+
 ### Unattended mode
 
 When `CI=true` or `GITHUB_ACTIONS=true` is set, or the prompt says the run is unattended, the skills switch to unattended mode (see `plugins/makzee/references/unattended.md`):
