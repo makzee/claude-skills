@@ -1,0 +1,66 @@
+# Runs /makzee:review or /makzee:final-review for the people listed in the
+# repository variable CLAUDE_REVIEWERS (a JSON list of logins, e.g. ["octocat"]).
+#
+#   opened / ready_for_review  -> review the PR if its author is listed
+#   assigned                   -> review the PR if the new assignee is listed;
+#                                 final-review if someone else already reviewed it
+#
+# Drop the trigger types you don't want from `types:`.
+# Needs the secret CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`, valid one year).
+# Works on github.com and GitHub Enterprise (the host comes from GITHUB_SERVER_URL).
+name: Claude review
+on:
+  pull_request:
+    types: [opened, ready_for_review, assigned]
+
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: >-
+      !github.event.pull_request.draft && (
+        (github.event.action == 'assigned' &&
+          contains(fromJSON(vars.CLAUDE_REVIEWERS || '[]'), github.event.assignee.login)) ||
+        (github.event.action != 'assigned' &&
+          contains(fromJSON(vars.CLAUDE_REVIEWERS || '[]'), github.event.pull_request.user.login))
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      id-token: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PERSON: ${{ github.event.assignee.login || github.event.pull_request.user.login }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # the review diffs against the base branch
+
+      - name: Pick first review or final review
+        id: pick
+        run: |
+          export GH_HOST="${GITHUB_SERVER_URL#https://}"
+          n=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/reviews" \
+                --jq "[.[] | select(.user.login != \"$PERSON\")] | length")
+          if [ "$n" -gt 0 ]; then skill=final-review; else skill=review; fi
+          echo "skill=$skill" >> "$GITHUB_OUTPUT"
+          echo "Running /makzee:$skill for $PERSON ($n prior reviews by others)"
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          plugin_marketplaces: |
+            https://github.com/anthropics/claude-plugins-official.git
+            https://github.com/makzee/claude-skills.git
+          plugins: |
+            code-review@claude-plugins-official
+            makzee@makzee-skills
+          prompt: "/makzee:${{ steps.pick.outputs.skill }} ${{ env.PR }}"
+          claude_args: |
+            --allowedTools "Read,Glob,Grep,Agent,Skill,Write,Bash(gh:*),Bash(git:*),Bash(date:*),Bash(printenv:*),Bash(mktemp:*),Bash(ls:*)"
